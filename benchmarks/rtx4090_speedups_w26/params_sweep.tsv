@@ -1,0 +1,39 @@
+label	flags_tuned	avg_tps	peak_tps	avg_accept	artifact
+base	default	846.9	2858.3	9.113	artifacts/sweep/base.json
+tt08	--tree-temp 0.8	835.1	2853.3	9.057	artifacts/sweep/tt08.json
+tt10	--tree-temp 1.0	844.2	2853.2	9.11	artifacts/sweep/tt10.json
+tt16	--tree-temp 1.6	844.0	2845.7	9.095	artifacts/sweep/tt16.json
+td85	--tree-decay 0.85	844.7	2853.7	9.099	artifacts/sweep/td85.json
+td100	--tree-decay 1.0	847.4	2852.0	9.125	artifacts/sweep/td100.json
+mw2	--tree-max-width 2	840.2	2851.0	9.079	artifacts/sweep/mw2.json
+mw8	--tree-max-width 8	846.0	2851.8	9.115	artifacts/sweep/mw8.json
+mw16	--tree-max-width 16	846.5	2854.4	9.115	artifacts/sweep/mw16.json
+sn6	--suffix-n 6	848.8	2959.8	10.334	artifacts/sweep/sn6.json
+sn8	--suffix-n 8	852.4	2951.9	10.371	artifacts/sweep/sn8.json
+sn16	--suffix-n 16	846.4	2849.8	9.118	artifacts/sweep/sn16.json
+sn4	--suffix-n 4	836.1	2964.8	10.216	artifacts/sweep/sn4.json
+sn8_ts022	--suffix-n 8 --tree-stop-p 0.22	850.5	2958.3	10.11	artifacts/sweep/sn8_ts022.json
+sn8_mw16	--suffix-n 8 --tree-max-width 16	854.1	2962.8	10.374	artifacts/sweep/sn8_mw16.json
+sn8_tt09	--suffix-n 8 --tree-temp 0.9	847.4	2949.4	10.351	artifacts/sweep/sn8_tt09.json
+sn8_td100	--suffix-n 8 --tree-decay 1.0	853.7	2952.6	10.383	artifacts/sweep/sn8_td100.json
+b1_sn8	--suffix-n 8	853.2	2957.9	10.367	artifacts/sweep/b1_sn8.json
+sn5	--suffix-n 5	841.3	2961.6	10.264	artifacts/sweep/sn5.json
+pc_8	--pl-boost-ctx 8	892.5	3259.8	12.28	artifacts/sweep2/pc_8.json
+pc_16	--pl-boost-ctx 16	891.2	3261.0	12.28	artifacts/sweep2/pc_16.json
+pc_24	--pl-boost-ctx 24	837.9	2776.2	11.379	artifacts/sweep2/pc_24.json
+pc_32	--pl-boost-ctx 32	837.8	2771.4	11.379	artifacts/sweep2/pc_32.json
+pc_48	--pl-boost-ctx 48	838.4	2777.4	11.379	artifacts/sweep2/pc_48.json
+pc_64	--pl-boost-ctx 64	845.2	2849.9	9.113	artifacts/sweep2/pc_64.json
+av_16_512	--pl-boost-ctx 16 --pl-boost-avail 512	855.7	2936.3	10.58	artifacts/sweep2/av_16_512.json
+av_16_1024	--pl-boost-ctx 16 --pl-boost-avail 1024	843.0	2848.9	9.113	artifacts/sweep2/av_16_1024.json
+av_24_256	--pl-boost-ctx 24 --pl-boost-avail 256	837.6	2772.3	11.379	artifacts/sweep2/av_24_256.json
+av_24_512	--pl-boost-ctx 24 --pl-boost-avail 512	845.3	2850.8	9.113	artifacts/sweep2/av_24_512.json
+av_16_640	--pl-boost-ctx 16 --pl-boost-avail 640	856.2	2938.3	10.58	artifacts/sweep2/av_16_640.json
+av_16_768	--pl-boost-ctx 16 --pl-boost-avail 768	856.0	2939.2	10.58	artifacts/sweep2/av_16_768.json
+av_12_384	--pl-boost-ctx 12 --pl-boost-avail 384	894.6	3250.0	12.28	artifacts/sweep2/av_12_384.json
+av_20_384	--pl-boost-ctx 20 --pl-boost-avail 384	837.5	2773.4	11.379	artifacts/sweep2/av_20_384.json
+av_17_256	--pl-boost-ctx 17 --pl-boost-avail 256	897.5	3256.1	12.28	artifacts/sweep2/av_17_256.json
+av_18_256	--pl-boost-ctx 18 --pl-boost-avail 256	838.6	2773.5	11.379	artifacts/sweep2/av_18_256.json
+av_19_256	--pl-boost-ctx 19 --pl-boost-avail 256	838.2	2766.9	11.379	artifacts/sweep2/av_19_256.json
+kv_int4	--pl-boost-ctx 17	902.5	3256.9	12.334	artifacts/sweep2/kv_int4.json
+kv_bf16	--pl-boost-ctx 17	895.3	3269.4	12.267	artifacts/sweep2/kv_bf16.json

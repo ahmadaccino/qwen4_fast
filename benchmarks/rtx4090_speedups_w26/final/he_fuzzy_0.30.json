@@ -1,0 +1,1342 @@
+{
+  "wall_s": 44.3,
+  "summary": {
+    "IQ3_FUZZY_0.30": {
+      "flags": [
+        "--model",
+        "/root/models/iq3_xxs/qwen4_iq.q4iq",
+        "--ple-gguf",
+        "/root/models/iq3_xxs/Qwen4-35B-A3B-ngram-IQ4_NL.gguf",
+        "--dflash",
+        "/root/models/iq3_xxs/dflash2_q4.q4iq",
+        "--max-seq",
+        "65536",
+        "--kv",
+        "int8",
+        "--fuzzy-accept",
+        "0.30"
+      ],
+      "passed": 87,
+      "total": 164,
+      "pass@1": 53.05,
+      "exact_seq_vs_ref": "164/164",
+      "avg_tps": 903.7,
+      "avg_accept": 7.007,
+      "wall_s": 42.3,
+      "details": [
+        {
+          "task_id": "HumanEval/0",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 40) (<string>, line 14)",
+          "n_tokens": 64,
+          "tps": 1011.2,
+          "avg_accept": 8.0
+        },
+        {
+          "task_id": "HumanEval/1",
+          "passed": true,
+          "error": "",
+          "n_tokens": 202,
+          "tps": 907.0,
+          "avg_accept": 7.0
+        },
+        {
+          "task_id": "HumanEval/2",
+          "passed": true,
+          "error": "",
+          "n_tokens": 53,
+          "tps": 749.3,
+          "avg_accept": 6.0
+        },
+        {
+          "task_id": "HumanEval/3",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 40) (<string>, line 15)",
+          "n_tokens": 49,
+          "tps": 917.7,
+          "avg_accept": 7.143
+        },
+        {
+          "task_id": "HumanEval/4",
+          "passed": true,
+          "error": "",
+          "n_tokens": 135,
+          "tps": 915.1,
+          "avg_accept": 7.105
+        },
+        {
+          "task_id": "HumanEval/5",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 36) (<string>, line 13)",
+          "n_tokens": 66,
+          "tps": 973.7,
+          "avg_accept": 7.444
+        },
+        {
+          "task_id": "HumanEval/6",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 25)",
+          "n_tokens": 198,
+          "tps": 845.0,
+          "avg_accept": 6.516
+        },
+        {
+          "task_id": "HumanEval/7",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 31) (<string>, line 13)",
+          "n_tokens": 35,
+          "tps": 903.6,
+          "avg_accept": 7.0
+        },
+        {
+          "task_id": "HumanEval/8",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 26)",
+          "n_tokens": 152,
+          "tps": 970.5,
+          "avg_accept": 7.65
+        },
+        {
+          "task_id": "HumanEval/9",
+          "passed": false,
+          "error": "IndexError: list index out of range",
+          "n_tokens": 145,
+          "tps": 944.3,
+          "avg_accept": 7.25
+        },
+        {
+          "task_id": "HumanEval/10",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 45) (<string>, line 22)",
+          "n_tokens": 55,
+          "tps": 738.0,
+          "avg_accept": 5.6
+        },
+        {
+          "task_id": "HumanEval/11",
+          "passed": false,
+          "error": "AssertionError: ",
+          "n_tokens": 99,
+          "tps": 970.9,
+          "avg_accept": 7.615
+        },
+        {
+          "task_id": "HumanEval/12",
+          "passed": true,
+          "error": "",
+          "n_tokens": 155,
+          "tps": 957.2,
+          "avg_accept": 7.429
+        },
+        {
+          "task_id": "HumanEval/13",
+          "passed": true,
+          "error": "",
+          "n_tokens": 92,
+          "tps": 900.5,
+          "avg_accept": 7.154
+        },
+        {
+          "task_id": "HumanEval/14",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 28) (<string>, line 11)",
+          "n_tokens": 32,
+          "tps": 832.2,
+          "avg_accept": 6.4
+        },
+        {
+          "task_id": "HumanEval/15",
+          "passed": true,
+          "error": "",
+          "n_tokens": 89,
+          "tps": 1036.5,
+          "avg_accept": 8.0
+        },
+        {
+          "task_id": "HumanEval/16",
+          "passed": true,
+          "error": "",
+          "n_tokens": 59,
+          "tps": 834.4,
+          "avg_accept": 6.667
+        },
+        {
+          "task_id": "HumanEval/17",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 39) (<string>, line 19)",
+          "n_tokens": 55,
+          "tps": 804.2,
+          "avg_accept": 6.222
+        },
+        {
+          "task_id": "HumanEval/18",
+          "passed": true,
+          "error": "",
+          "n_tokens": 148,
+          "tps": 956.2,
+          "avg_accept": 7.4
+        },
+        {
+          "task_id": "HumanEval/19",
+          "passed": true,
+          "error": "",
+          "n_tokens": 85,
+          "tps": 759.6,
+          "avg_accept": 5.733
+        },
+        {
+          "task_id": "HumanEval/20",
+          "passed": true,
+          "error": "",
+          "n_tokens": 258,
+          "tps": 930.3,
+          "avg_accept": 7.222
+        },
+        {
+          "task_id": "HumanEval/21",
+          "passed": true,
+          "error": "",
+          "n_tokens": 159,
+          "tps": 1019.9,
+          "avg_accept": 7.9
+        },
+        {
+          "task_id": "HumanEval/22",
+          "passed": true,
+          "error": "",
+          "n_tokens": 102,
+          "tps": 1000.7,
+          "avg_accept": 7.769
+        },
+        {
+          "task_id": "HumanEval/23",
+          "passed": true,
+          "error": "",
+          "n_tokens": 69,
+          "tps": 892.5,
+          "avg_accept": 6.8
+        },
+        {
+          "task_id": "HumanEval/24",
+          "passed": true,
+          "error": "",
+          "n_tokens": 88,
+          "tps": 957.0,
+          "avg_accept": 7.25
+        },
+        {
+          "task_id": "HumanEval/25",
+          "passed": true,
+          "error": "",
+          "n_tokens": 98,
+          "tps": 1002.9,
+          "avg_accept": 7.615
+        },
+        {
+          "task_id": "HumanEval/26",
+          "passed": true,
+          "error": "",
+          "n_tokens": 131,
+          "tps": 995.0,
+          "avg_accept": 7.765
+        },
+        {
+          "task_id": "HumanEval/27",
+          "passed": true,
+          "error": "",
+          "n_tokens": 55,
+          "tps": 892.3,
+          "avg_accept": 7.0
+        },
+        {
+          "task_id": "HumanEval/28",
+          "passed": true,
+          "error": "",
+          "n_tokens": 67,
+          "tps": 946.8,
+          "avg_accept": 7.778
+        },
+        {
+          "task_id": "HumanEval/29",
+          "passed": true,
+          "error": "",
+          "n_tokens": 16,
+          "tps": 678.6,
+          "avg_accept": 6.0
+        },
+        {
+          "task_id": "HumanEval/30",
+          "passed": true,
+          "error": "",
+          "n_tokens": 137,
+          "tps": 897.3,
+          "avg_accept": 6.9
+        },
+        {
+          "task_id": "HumanEval/31",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 58) (<string>, line 22)",
+          "n_tokens": 107,
+          "tps": 1002.4,
+          "avg_accept": 7.714
+        },
+        {
+          "task_id": "HumanEval/32",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 38)",
+          "n_tokens": 247,
+          "tps": 838.1,
+          "avg_accept": 6.5
+        },
+        {
+          "task_id": "HumanEval/33",
+          "passed": true,
+          "error": "",
+          "n_tokens": 210,
+          "tps": 908.8,
+          "avg_accept": 7.033
+        },
+        {
+          "task_id": "HumanEval/34",
+          "passed": true,
+          "error": "",
+          "n_tokens": 82,
+          "tps": 968.4,
+          "avg_accept": 7.455
+        },
+        {
+          "task_id": "HumanEval/35",
+          "passed": true,
+          "error": "",
+          "n_tokens": 116,
+          "tps": 939.8,
+          "avg_accept": 7.25
+        },
+        {
+          "task_id": "HumanEval/36",
+          "passed": false,
+          "error": "TypeError: 'int' object is not callable",
+          "n_tokens": 214,
+          "tps": 879.3,
+          "avg_accept": 6.719
+        },
+        {
+          "task_id": "HumanEval/37",
+          "passed": false,
+          "error": "UnboundLocalError: local variable 'even_index_index' referenced before assignment",
+          "n_tokens": 229,
+          "tps": 931.9,
+          "avg_accept": 7.156
+        },
+        {
+          "task_id": "HumanEval/38",
+          "passed": false,
+          "error": "SyntaxError: unmatched ')' (<string>, line 19)",
+          "n_tokens": 144,
+          "tps": 926.7,
+          "avg_accept": 7.25
+        },
+        {
+          "task_id": "HumanEval/39",
+          "passed": false,
+          "error": "SyntaxError: unmatched ')' (<string>, line 18)",
+          "n_tokens": 159,
+          "tps": 920.2,
+          "avg_accept": 6.87
+        },
+        {
+          "task_id": "HumanEval/40",
+          "passed": true,
+          "error": "",
+          "n_tokens": 228,
+          "tps": 914.3,
+          "avg_accept": 7.156
+        },
+        {
+          "task_id": "HumanEval/41",
+          "passed": true,
+          "error": "",
+          "n_tokens": 69,
+          "tps": 711.5,
+          "avg_accept": 5.385
+        },
+        {
+          "task_id": "HumanEval/42",
+          "passed": true,
+          "error": "",
+          "n_tokens": 132,
+          "tps": 951.0,
+          "avg_accept": 7.389
+        },
+        {
+          "task_id": "HumanEval/43",
+          "passed": true,
+          "error": "",
+          "n_tokens": 104,
+          "tps": 904.7,
+          "avg_accept": 7.0
+        },
+        {
+          "task_id": "HumanEval/44",
+          "passed": true,
+          "error": "",
+          "n_tokens": 154,
+          "tps": 993.4,
+          "avg_accept": 7.75
+        },
+        {
+          "task_id": "HumanEval/45",
+          "passed": true,
+          "error": "",
+          "n_tokens": 57,
+          "tps": 1021.5,
+          "avg_accept": 8.0
+        },
+        {
+          "task_id": "HumanEval/46",
+          "passed": false,
+          "error": "SyntaxError: expected ':' (<string>, line 34)",
+          "n_tokens": 260,
+          "tps": 955.3,
+          "avg_accept": 7.457
+        },
+        {
+          "task_id": "HumanEval/47",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 20)",
+          "n_tokens": 143,
+          "tps": 1026.6,
+          "avg_accept": 7.889
+        },
+        {
+          "task_id": "HumanEval/48",
+          "passed": true,
+          "error": "",
+          "n_tokens": 84,
+          "tps": 958.4,
+          "avg_accept": 8.0
+        },
+        {
+          "task_id": "HumanEval/49",
+          "passed": true,
+          "error": "",
+          "n_tokens": 131,
+          "tps": 965.3,
+          "avg_accept": 7.824
+        },
+        {
+          "task_id": "HumanEval/50",
+          "passed": false,
+          "error": "SyntaxError: unmatched ')' (<string>, line 15)",
+          "n_tokens": 69,
+          "tps": 983.4,
+          "avg_accept": 7.667
+        },
+        {
+          "task_id": "HumanEval/51",
+          "passed": true,
+          "error": "",
+          "n_tokens": 161,
+          "tps": 979.8,
+          "avg_accept": 7.714
+        },
+        {
+          "task_id": "HumanEval/52",
+          "passed": true,
+          "error": "",
+          "n_tokens": 97,
+          "tps": 1014.2,
+          "avg_accept": 8.0
+        },
+        {
+          "task_id": "HumanEval/53",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 11)",
+          "n_tokens": 19,
+          "tps": 766.1,
+          "avg_accept": 6.667
+        },
+        {
+          "task_id": "HumanEval/54",
+          "passed": true,
+          "error": "",
+          "n_tokens": 158,
+          "tps": 999.3,
+          "avg_accept": 8.0
+        },
+        {
+          "task_id": "HumanEval/55",
+          "passed": false,
+          "error": "SyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers (<string>, line 22)",
+          "n_tokens": 94,
+          "tps": 998.6,
+          "avg_accept": 7.917
+        },
+        {
+          "task_id": "HumanEval/56",
+          "passed": true,
+          "error": "",
+          "n_tokens": 153,
+          "tps": 984.4,
+          "avg_accept": 7.7
+        },
+        {
+          "task_id": "HumanEval/57",
+          "passed": true,
+          "error": "",
+          "n_tokens": 135,
+          "tps": 975.7,
+          "avg_accept": 7.556
+        },
+        {
+          "task_id": "HumanEval/58",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 12)",
+          "n_tokens": 137,
+          "tps": 961.3,
+          "avg_accept": 7.667
+        },
+        {
+          "task_id": "HumanEval/59",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 19)",
+          "n_tokens": 134,
+          "tps": 1024.3,
+          "avg_accept": 7.941
+        },
+        {
+          "task_id": "HumanEval/60",
+          "passed": true,
+          "error": "",
+          "n_tokens": 122,
+          "tps": 965.0,
+          "avg_accept": 7.812
+        },
+        {
+          "task_id": "HumanEval/61",
+          "passed": true,
+          "error": "",
+          "n_tokens": 152,
+          "tps": 936.0,
+          "avg_accept": 7.286
+        },
+        {
+          "task_id": "HumanEval/62",
+          "passed": false,
+          "error": "AssertionError: ",
+          "n_tokens": 131,
+          "tps": 886.1,
+          "avg_accept": 6.947
+        },
+        {
+          "task_id": "HumanEval/63",
+          "passed": false,
+          "error": "SyntaxError: unmatched ')' (<string>, line 18)",
+          "n_tokens": 84,
+          "tps": 858.7,
+          "avg_accept": 6.538
+        },
+        {
+          "task_id": "HumanEval/64",
+          "passed": true,
+          "error": "",
+          "n_tokens": 188,
+          "tps": 973.1,
+          "avg_accept": 7.56
+        },
+        {
+          "task_id": "HumanEval/65",
+          "passed": true,
+          "error": "",
+          "n_tokens": 123,
+          "tps": 929.6,
+          "avg_accept": 7.294
+        },
+        {
+          "task_id": "HumanEval/66",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 15)",
+          "n_tokens": 91,
+          "tps": 913.3,
+          "avg_accept": 7.0
+        },
+        {
+          "task_id": "HumanEval/67",
+          "passed": false,
+          "error": "TypeError: 'list' object is not callable",
+          "n_tokens": 257,
+          "tps": 930.3,
+          "avg_accept": 7.371
+        },
+        {
+          "task_id": "HumanEval/68",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 38)",
+          "n_tokens": 96,
+          "tps": 914.9,
+          "avg_accept": 6.929
+        },
+        {
+          "task_id": "HumanEval/69",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 57) (<string>, line 15)",
+          "n_tokens": 56,
+          "tps": 931.4,
+          "avg_accept": 7.0
+        },
+        {
+          "task_id": "HumanEval/70",
+          "passed": true,
+          "error": "",
+          "n_tokens": 182,
+          "tps": 976.5,
+          "avg_accept": 7.583
+        },
+        {
+          "task_id": "HumanEval/71",
+          "passed": true,
+          "error": "",
+          "n_tokens": 201,
+          "tps": 939.7,
+          "avg_accept": 7.214
+        },
+        {
+          "task_id": "HumanEval/72",
+          "passed": true,
+          "error": "",
+          "n_tokens": 27,
+          "tps": 689.0,
+          "avg_accept": 5.6
+        },
+        {
+          "task_id": "HumanEval/73",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 39) (<string>, line 15)",
+          "n_tokens": 58,
+          "tps": 948.2,
+          "avg_accept": 7.375
+        },
+        {
+          "task_id": "HumanEval/74",
+          "passed": true,
+          "error": "",
+          "n_tokens": 250,
+          "tps": 964.5,
+          "avg_accept": 7.606
+        },
+        {
+          "task_id": "HumanEval/75",
+          "passed": true,
+          "error": "",
+          "n_tokens": 215,
+          "tps": 888.4,
+          "avg_accept": 6.75
+        },
+        {
+          "task_id": "HumanEval/76",
+          "passed": true,
+          "error": "",
+          "n_tokens": 132,
+          "tps": 889.4,
+          "avg_accept": 7.0
+        },
+        {
+          "task_id": "HumanEval/77",
+          "passed": false,
+          "error": "SyntaxError: unmatched ')' (<string>, line 15)",
+          "n_tokens": 108,
+          "tps": 672.3,
+          "avg_accept": 4.955
+        },
+        {
+          "task_id": "HumanEval/78",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 22)",
+          "n_tokens": 61,
+          "tps": 996.6,
+          "avg_accept": 7.5
+        },
+        {
+          "task_id": "HumanEval/79",
+          "passed": true,
+          "error": "",
+          "n_tokens": 165,
+          "tps": 992.4,
+          "avg_accept": 7.857
+        },
+        {
+          "task_id": "HumanEval/80",
+          "passed": true,
+          "error": "",
+          "n_tokens": 130,
+          "tps": 996.2,
+          "avg_accept": 7.588
+        },
+        {
+          "task_id": "HumanEval/81",
+          "passed": true,
+          "error": "",
+          "n_tokens": 311,
+          "tps": 890.0,
+          "avg_accept": 7.091
+        },
+        {
+          "task_id": "HumanEval/82",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 47) (<string>, line 13)",
+          "n_tokens": 73,
+          "tps": 738.9,
+          "avg_accept": 5.692
+        },
+        {
+          "task_id": "HumanEval/83",
+          "passed": false,
+          "error": "SyntaxError: invalid character '\u2713' (U+2713) (<string>, line 19)",
+          "n_tokens": 512,
+          "tps": 728.9,
+          "avg_accept": 5.489
+        },
+        {
+          "task_id": "HumanEval/84",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 31)",
+          "n_tokens": 175,
+          "tps": 932.7,
+          "avg_accept": 7.333
+        },
+        {
+          "task_id": "HumanEval/85",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 30) (<string>, line 11)",
+          "n_tokens": 52,
+          "tps": 974.4,
+          "avg_accept": 7.429
+        },
+        {
+          "task_id": "HumanEval/86",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 35) (<string>, line 17)",
+          "n_tokens": 29,
+          "tps": 969.0,
+          "avg_accept": 7.0
+        },
+        {
+          "task_id": "HumanEval/87",
+          "passed": true,
+          "error": "",
+          "n_tokens": 66,
+          "tps": 965.8,
+          "avg_accept": 7.444
+        },
+        {
+          "task_id": "HumanEval/88",
+          "passed": false,
+          "error": "SyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers (<string>, line 35)",
+          "n_tokens": 262,
+          "tps": 1009.3,
+          "avg_accept": 7.939
+        },
+        {
+          "task_id": "HumanEval/89",
+          "passed": true,
+          "error": "",
+          "n_tokens": 99,
+          "tps": 735.2,
+          "avg_accept": 5.667
+        },
+        {
+          "task_id": "HumanEval/90",
+          "passed": true,
+          "error": "",
+          "n_tokens": 151,
+          "tps": 915.7,
+          "avg_accept": 7.238
+        },
+        {
+          "task_id": "HumanEval/91",
+          "passed": false,
+          "error": "AssertionError: Test 2",
+          "n_tokens": 144,
+          "tps": 789.5,
+          "avg_accept": 6.083
+        },
+        {
+          "task_id": "HumanEval/92",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 46) (<string>, line 22)",
+          "n_tokens": 59,
+          "tps": 792.1,
+          "avg_accept": 6.0
+        },
+        {
+          "task_id": "HumanEval/93",
+          "passed": false,
+          "error": "SyntaxError: unterminated string literal (detected at line 38) (<string>, line 38)",
+          "n_tokens": 232,
+          "tps": 811.6,
+          "avg_accept": 6.105
+        },
+        {
+          "task_id": "HumanEval/94",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 22)",
+          "n_tokens": 144,
+          "tps": 1005.7,
+          "avg_accept": 7.632
+        },
+        {
+          "task_id": "HumanEval/95",
+          "passed": true,
+          "error": "",
+          "n_tokens": 255,
+          "tps": 931.9,
+          "avg_accept": 7.286
+        },
+        {
+          "task_id": "HumanEval/96",
+          "passed": true,
+          "error": "",
+          "n_tokens": 177,
+          "tps": 862.3,
+          "avg_accept": 6.593
+        },
+        {
+          "task_id": "HumanEval/97",
+          "passed": false,
+          "error": "AssertionError: First test error: 6",
+          "n_tokens": 136,
+          "tps": 951.6,
+          "avg_accept": 7.667
+        },
+        {
+          "task_id": "HumanEval/98",
+          "passed": true,
+          "error": "",
+          "n_tokens": 115,
+          "tps": 986.5,
+          "avg_accept": 7.733
+        },
+        {
+          "task_id": "HumanEval/99",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 42) (<string>, line 22)",
+          "n_tokens": 50,
+          "tps": 828.9,
+          "avg_accept": 6.375
+        },
+        {
+          "task_id": "HumanEval/100",
+          "passed": true,
+          "error": "",
+          "n_tokens": 155,
+          "tps": 934.5,
+          "avg_accept": 7.429
+        },
+        {
+          "task_id": "HumanEval/101",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 32) (<string>, line 13)",
+          "n_tokens": 19,
+          "tps": 818.3,
+          "avg_accept": 6.333
+        },
+        {
+          "task_id": "HumanEval/102",
+          "passed": false,
+          "error": "AssertionError: ",
+          "n_tokens": 104,
+          "tps": 901.6,
+          "avg_accept": 6.933
+        },
+        {
+          "task_id": "HumanEval/103",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 17)",
+          "n_tokens": 70,
+          "tps": 782.8,
+          "avg_accept": 5.917
+        },
+        {
+          "task_id": "HumanEval/104",
+          "passed": true,
+          "error": "",
+          "n_tokens": 147,
+          "tps": 950.6,
+          "avg_accept": 7.4
+        },
+        {
+          "task_id": "HumanEval/105",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 26)",
+          "n_tokens": 81,
+          "tps": 899.5,
+          "avg_accept": 6.75
+        },
+        {
+          "task_id": "HumanEval/106",
+          "passed": true,
+          "error": "",
+          "n_tokens": 110,
+          "tps": 957.2,
+          "avg_accept": 7.4
+        },
+        {
+          "task_id": "HumanEval/107",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 29)",
+          "n_tokens": 90,
+          "tps": 971.3,
+          "avg_accept": 7.5
+        },
+        {
+          "task_id": "HumanEval/108",
+          "passed": false,
+          "error": "AssertionError: ",
+          "n_tokens": 197,
+          "tps": 892.6,
+          "avg_accept": 6.828
+        },
+        {
+          "task_id": "HumanEval/109",
+          "passed": false,
+          "error": "UnboundLocalError: local variable 'count' referenced before assignment",
+          "n_tokens": 388,
+          "tps": 835.1,
+          "avg_accept": 6.361
+        },
+        {
+          "task_id": "HumanEval/110",
+          "passed": true,
+          "error": "",
+          "n_tokens": 135,
+          "tps": 802.8,
+          "avg_accept": 6.182
+        },
+        {
+          "task_id": "HumanEval/111",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 44) (<string>, line 17)",
+          "n_tokens": 84,
+          "tps": 939.3,
+          "avg_accept": 6.917
+        },
+        {
+          "task_id": "HumanEval/112",
+          "passed": true,
+          "error": "",
+          "n_tokens": 49,
+          "tps": 805.6,
+          "avg_accept": 6.125
+        },
+        {
+          "task_id": "HumanEval/113",
+          "passed": true,
+          "error": "",
+          "n_tokens": 264,
+          "tps": 949.7,
+          "avg_accept": 7.389
+        },
+        {
+          "task_id": "HumanEval/114",
+          "passed": true,
+          "error": "",
+          "n_tokens": 160,
+          "tps": 979.8,
+          "avg_accept": 7.619
+        },
+        {
+          "task_id": "HumanEval/115",
+          "passed": true,
+          "error": "",
+          "n_tokens": 57,
+          "tps": 828.5,
+          "avg_accept": 6.333
+        },
+        {
+          "task_id": "HumanEval/116",
+          "passed": true,
+          "error": "",
+          "n_tokens": 235,
+          "tps": 865.2,
+          "avg_accept": 6.556
+        },
+        {
+          "task_id": "HumanEval/117",
+          "passed": false,
+          "error": "AssertionError: Second test error: ['lamb']",
+          "n_tokens": 81,
+          "tps": 831.5,
+          "avg_accept": 6.308
+        },
+        {
+          "task_id": "HumanEval/118",
+          "passed": false,
+          "error": "IndexError: string index out of range",
+          "n_tokens": 225,
+          "tps": 883.5,
+          "avg_accept": 6.879
+        },
+        {
+          "task_id": "HumanEval/119",
+          "passed": true,
+          "error": "",
+          "n_tokens": 110,
+          "tps": 909.6,
+          "avg_accept": 6.938
+        },
+        {
+          "task_id": "HumanEval/120",
+          "passed": false,
+          "error": "NameError: name 'k1' is not defined",
+          "n_tokens": 21,
+          "tps": 667.2,
+          "avg_accept": 5.25
+        },
+        {
+          "task_id": "HumanEval/121",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 31) (<string>, line 13)",
+          "n_tokens": 40,
+          "tps": 869.9,
+          "avg_accept": 6.667
+        },
+        {
+          "task_id": "HumanEval/122",
+          "passed": true,
+          "error": "",
+          "n_tokens": 177,
+          "tps": 952.8,
+          "avg_accept": 7.333
+        },
+        {
+          "task_id": "HumanEval/123",
+          "passed": true,
+          "error": "",
+          "n_tokens": 318,
+          "tps": 925.5,
+          "avg_accept": 7.227
+        },
+        {
+          "task_id": "HumanEval/124",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 87) (<string>, line 24)",
+          "n_tokens": 208,
+          "tps": 967.1,
+          "avg_accept": 7.464
+        },
+        {
+          "task_id": "HumanEval/125",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 41) (<string>, line 14)",
+          "n_tokens": 123,
+          "tps": 684.9,
+          "avg_accept": 5.208
+        },
+        {
+          "task_id": "HumanEval/126",
+          "passed": false,
+          "error": "AssertionError: This prints if this assert fails 5 (good for debugging!)",
+          "n_tokens": 135,
+          "tps": 772.5,
+          "avg_accept": 5.87
+        },
+        {
+          "task_id": "HumanEval/127",
+          "passed": false,
+          "error": "AssertionError: ",
+          "n_tokens": 183,
+          "tps": 912.0,
+          "avg_accept": 7.077
+        },
+        {
+          "task_id": "HumanEval/128",
+          "passed": true,
+          "error": "",
+          "n_tokens": 219,
+          "tps": 943.0,
+          "avg_accept": 7.267
+        },
+        {
+          "task_id": "HumanEval/129",
+          "passed": false,
+          "error": "AssertionError: ",
+          "n_tokens": 266,
+          "tps": 756.9,
+          "avg_accept": 5.681
+        },
+        {
+          "task_id": "HumanEval/130",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 48) (<string>, line 21)",
+          "n_tokens": 86,
+          "tps": 867.8,
+          "avg_accept": 6.692
+        },
+        {
+          "task_id": "HumanEval/131",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 39) (<string>, line 12)",
+          "n_tokens": 72,
+          "tps": 873.7,
+          "avg_accept": 6.455
+        },
+        {
+          "task_id": "HumanEval/132",
+          "passed": false,
+          "error": "AssertionError: ",
+          "n_tokens": 195,
+          "tps": 873.5,
+          "avg_accept": 6.724
+        },
+        {
+          "task_id": "HumanEval/133",
+          "passed": true,
+          "error": "",
+          "n_tokens": 29,
+          "tps": 917.2,
+          "avg_accept": 7.5
+        },
+        {
+          "task_id": "HumanEval/134",
+          "passed": true,
+          "error": "",
+          "n_tokens": 95,
+          "tps": 705.1,
+          "avg_accept": 5.389
+        },
+        {
+          "task_id": "HumanEval/135",
+          "passed": true,
+          "error": "",
+          "n_tokens": 147,
+          "tps": 908.1,
+          "avg_accept": 7.048
+        },
+        {
+          "task_id": "HumanEval/136",
+          "passed": true,
+          "error": "",
+          "n_tokens": 138,
+          "tps": 946.5,
+          "avg_accept": 7.263
+        },
+        {
+          "task_id": "HumanEval/137",
+          "passed": true,
+          "error": "",
+          "n_tokens": 211,
+          "tps": 968.9,
+          "avg_accept": 7.571
+        },
+        {
+          "task_id": "HumanEval/138",
+          "passed": true,
+          "error": "",
+          "n_tokens": 90,
+          "tps": 943.6,
+          "avg_accept": 7.667
+        },
+        {
+          "task_id": "HumanEval/139",
+          "passed": true,
+          "error": "",
+          "n_tokens": 104,
+          "tps": 972.5,
+          "avg_accept": 7.5
+        },
+        {
+          "task_id": "HumanEval/140",
+          "passed": true,
+          "error": "",
+          "n_tokens": 226,
+          "tps": 890.1,
+          "avg_accept": 6.97
+        },
+        {
+          "task_id": "HumanEval/141",
+          "passed": false,
+          "error": "SyntaxError: unterminated string literal (detected at line 48) (<string>, line 48)",
+          "n_tokens": 372,
+          "tps": 911.3,
+          "avg_accept": 7.0
+        },
+        {
+          "task_id": "HumanEval/142",
+          "passed": true,
+          "error": "",
+          "n_tokens": 237,
+          "tps": 973.8,
+          "avg_accept": 7.677
+        },
+        {
+          "task_id": "HumanEval/143",
+          "passed": true,
+          "error": "",
+          "n_tokens": 90,
+          "tps": 912.5,
+          "avg_accept": 6.846
+        },
+        {
+          "task_id": "HumanEval/144",
+          "passed": true,
+          "error": "",
+          "n_tokens": 214,
+          "tps": 890.0,
+          "avg_accept": 6.935
+        },
+        {
+          "task_id": "HumanEval/145",
+          "passed": false,
+          "error": "AssertionError: ",
+          "n_tokens": 145,
+          "tps": 982.5,
+          "avg_accept": 7.579
+        },
+        {
+          "task_id": "HumanEval/146",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 37) (<string>, line 12)",
+          "n_tokens": 75,
+          "tps": 896.4,
+          "avg_accept": 6.909
+        },
+        {
+          "task_id": "HumanEval/147",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 19)",
+          "n_tokens": 146,
+          "tps": 825.1,
+          "avg_accept": 6.125
+        },
+        {
+          "task_id": "HumanEval/148",
+          "passed": true,
+          "error": "",
+          "n_tokens": 117,
+          "tps": 860.1,
+          "avg_accept": 6.556
+        },
+        {
+          "task_id": "HumanEval/149",
+          "passed": true,
+          "error": "",
+          "n_tokens": 227,
+          "tps": 918.5,
+          "avg_accept": 7.219
+        },
+        {
+          "task_id": "HumanEval/150",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 23)",
+          "n_tokens": 168,
+          "tps": 985.7,
+          "avg_accept": 7.636
+        },
+        {
+          "task_id": "HumanEval/151",
+          "passed": true,
+          "error": "",
+          "n_tokens": 190,
+          "tps": 871.3,
+          "avg_accept": 6.821
+        },
+        {
+          "task_id": "HumanEval/152",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 18)",
+          "n_tokens": 28,
+          "tps": 733.1,
+          "avg_accept": 5.6
+        },
+        {
+          "task_id": "HumanEval/153",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 39)",
+          "n_tokens": 344,
+          "tps": 882.8,
+          "avg_accept": 6.9
+        },
+        {
+          "task_id": "HumanEval/154",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 13)",
+          "n_tokens": 158,
+          "tps": 923.6,
+          "avg_accept": 7.227
+        },
+        {
+          "task_id": "HumanEval/155",
+          "passed": false,
+          "error": "AssertionError: ",
+          "n_tokens": 159,
+          "tps": 934.6,
+          "avg_accept": 7.227
+        },
+        {
+          "task_id": "HumanEval/156",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 20)",
+          "n_tokens": 209,
+          "tps": 860.5,
+          "avg_accept": 6.333
+        },
+        {
+          "task_id": "HumanEval/157",
+          "passed": true,
+          "error": "",
+          "n_tokens": 142,
+          "tps": 1011.1,
+          "avg_accept": 7.833
+        },
+        {
+          "task_id": "HumanEval/158",
+          "passed": false,
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 38) (<string>, line 14)",
+          "n_tokens": 67,
+          "tps": 710.6,
+          "avg_accept": 5.231
+        },
+        {
+          "task_id": "HumanEval/159",
+          "passed": true,
+          "error": "",
+          "n_tokens": 33,
+          "tps": 841.5,
+          "avg_accept": 6.6
+        },
+        {
+          "task_id": "HumanEval/160",
+          "passed": false,
+          "error": "SyntaxError: invalid syntax (<string>, line 37)",
+          "n_tokens": 134,
+          "tps": 803.2,
+          "avg_accept": 6.136
+        },
+        {
+          "task_id": "HumanEval/161",
+          "passed": true,
+          "error": "",
+          "n_tokens": 157,
+          "tps": 970.3,
+          "avg_accept": 7.476
+        },
+        {
+          "task_id": "HumanEval/162",
+          "passed": true,
+          "error": "",
+          "n_tokens": 116,
+          "tps": 930.7,
+          "avg_accept": 7.312
+        },
+        {
+          "task_id": "HumanEval/163",
+          "passed": true,
+          "error": "",
+          "n_tokens": 157,
+          "tps": 969.6,
+          "avg_accept": 7.524
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+=== HumanEval-164 Summary (max_new=512, greedy) ===
+  IQ3_FUZZY_0.15: pass@1= 89/164 (54.27%) | exact_vs_ref=164/164 | avg_tps= 903.3 | avg_accept=7.002 | wall=42.4s

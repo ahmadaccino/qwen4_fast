@@ -131,6 +131,7 @@ struct WinMmapUVA {
 #include "cpu_moe_iq.hpp"
 #include "gguf_trunk.hpp"
 #include "sampling.cuh"
+#include "sam_lookup_iq.hpp"
 
 // ---------------------------------------------------------------------------------------
 // Generation cancellation: the Python server sends SIGUSR1 when the HTTP client disappears
@@ -550,10 +551,14 @@ struct Qwen4IQEngine {
     int pf_chunk_override = 0;            // --pf-chunk N (4096|8192); 0 = VRAM-tier auto
     uint64_t pf_last_reused = 0, pf_last_prefilled = 0;  // per-request counts for stderr reporting
     HybridPrefixCache prefix_cache;
-    // Persistent incremental 4-gram index (avoids 25-45 ms 128K unordered_map rebuild on follow-up turns)
-    struct PosRing { int p[4] = {-1, -1, -1, -1}; int n = 0; };
-    std::unordered_map<uint64_t, PosRing> persist_ngram4_pos;
-    std::vector<int64_t>                  persist_ngram4_toks;
+    // Persistent incremental Suffix Automaton (exact longest-suffix match of any length, ported
+    // from csrc/metal/sam_lookup.hpp). Replaces the 4-gram PosRing hash table: O(1) amortized
+    // append, exact suffix lengths instead of 4-gram collisions, prefix-reuse across turns.
+    q4iq::SamLookup      persist_sam;
+    std::vector<int64_t> persist_sam_toks;
+    // Pareto dial (opt-in, default 0.0 = 100% lossless 0-diff): probability of accepting a
+    // draft token whose verified argmax disagrees (relaxed/fuzzy speculative acceptance).
+    float fuzzy_accept = 0.0f;
     float* d_gdn_state[30]{};             // [32, 128, 128]
     float* d_gdn_conv_state[30]{};        // [3, 8192]
     float* d_gdn_preconv[30]{};           // [8, 8192]
@@ -667,6 +672,8 @@ struct Qwen4IQEngine {
     float tree_decay       = 0.95f;
     int   tree_max_width   = 4;
     int   suffix_ngram     = 12;
+    int   pl_boost_ctx     = 17;  // --pl-boost-ctx: match length that earns an early 64/128-token window
+    int   pl_boost_avail   = 256; // --pl-boost-avail: remaining copied span that earns an early 64/128-token window
     float tree_stop_p      = -1.0f; // <0 = auto (0.0 on full VRAM; 0.22 adaptive T in {4,6,8} on 8-12GB hybrid_offload!)
     TreeSpecIQ*   d_tree_spec    = nullptr;
     TreeSpecIQ*   h_tree_pin     = nullptr;
@@ -707,7 +714,7 @@ struct Qwen4IQEngine {
     cudaGraphExec_t graph_df_draft         = nullptr;
     cudaGraphExec_t graph_df_verify_dense  = nullptr;
     cudaGraphExec_t graph_df_verify_sparse = nullptr;
-    cudaGraphExec_t graph_commit[8]{};
+    cudaGraphExec_t graph_commit[129]{};
     cudaGraphExec_t graph_commit_tree[8]{};
     bool graphs_captured = false;
 
@@ -3200,7 +3207,8 @@ struct Qwen4IQEngine {
         clr(graph_t128_dense);       clr(graph_t128_sparse);
         clr(graph_df_draft);
         clr(graph_df_verify_dense);  clr(graph_df_verify_sparse);
-        for (int i = 0; i < 8; ++i) { clr(graph_commit[i]); clr(graph_commit_tree[i]); }
+        for (int i = 0; i < 129; ++i) { clr(graph_commit[i]); }
+        for (int i = 0; i < 8; ++i) { clr(graph_commit_tree[i]); }
 
         auto cap = [&](auto fn) -> cudaGraphExec_t {
             cudaGraph_t g = nullptr;
@@ -3298,8 +3306,14 @@ struct Qwen4IQEngine {
                 graph_commit_tree[n_acc - 1] = cap([&, n_acc]() { commit_verify_state_body(n_acc, d_pos, 0, true); });
             }
         }
+        // Wave 26: commit graphs for large lookup bursts (>8 accepted tokens, T=16/32/64/128)
+        for (int n_acc : {16, 32, 64, 128}) {
+            if (n_acc <= max_verify_T) {
+                graph_commit[n_acc - 1] = cap([&, n_acc]() { commit_verify_state_body(n_acc, d_pos, 0, false); });
+            }
+        }
         graphs_captured = true;
-        printf("CUDA Graphs captured (T=1..%d dense+sparse, pf_chunk=%d, commit[1..8]%s, df_vocab=%d%s)!\n",
+        printf("CUDA Graphs captured (T=1..%d dense+sparse, pf_chunk=%d, commit[1..8,16/32/64/128]%s, df_vocab=%d%s)!\n",
                max_verify_T, pf_chunk, has_dflash ? ", DFlash2+Verify mega" : "", df_vocab_limit,
                (has_dflash && use_tree && df_conf_thresh <= 0.0f) ? ", Lattice-DDTree ON" : "");
     }
@@ -3569,39 +3583,34 @@ struct Qwen4IQEngine {
         if (stream_tokens) { printf("T %lld\n", (long long)anchor); fflush(stdout); }
         if (is_stop(anchor) || max_new <= 1) { dec_sec = 1e-9; avg_accept = 1.0; return out; }
 
-        // Wave 4.5: 4-gram Multi-Slot Context Match + AIMD Adaptive Window (8 -> 16 -> 32 -> 64)!
-        // Zero regression on Prose/Code/JSON (starts at T=8, no 3-gram false triggers); 1,100-1,600+ tok/s on Code Edits!
-        // Persistent incremental index: on follow-up turns sharing a prefix, only index the newly appended tail.
-        auto& ngram4_pos = persist_ngram4_pos;
-        auto hash4 = [](int64_t a, int64_t b, int64_t c, int64_t d) -> uint64_t {
-            uint64_t h = (uint64_t)a * 0x9E3779B97F4A7C15ULL;
-            h ^= (uint64_t)b * 0xBF58476D1CE4E5B9ULL;
-            h ^= (uint64_t)c * 0x94D049BB133111EBULL;
-            h ^= (uint64_t)d * 0x517CC1B727220A95ULL;
-            return h;
-        };
-        auto insert4 = [&](int idx) {
-            if (idx < 3) return;
-            auto& ring = ngram4_pos[hash4(hist[idx-3], hist[idx-2], hist[idx-1], hist[idx])];
-            ring.p[ring.n & 3] = idx;
-            ring.n++;
-        };
+        // Wave 26: exact Suffix Automaton (SAM) lookup, ported from the Metal engine.
+        // Replaces the 4-gram PosRing hash: finds the EXACT longest matching suffix of any
+        // length (up to the 64-token window) over the full prompt + generated history.
+        // Persistent across turns: extend only when the stored history is a prefix.
         if (use_prompt_lookup) {
-            const int target_idx_len = (int)hist.size() - 1;  // prompt_ids.size()
-            const bool prefix_match = !persist_ngram4_toks.empty()
-                && persist_ngram4_toks.size() <= (size_t)target_idx_len
-                && std::memcmp(persist_ngram4_toks.data(), hist.data(),
-                               persist_ngram4_toks.size() * sizeof(int64_t)) == 0;
-            int idx_start = 3;
-            if (prefix_match) {
-                idx_start = std::max(3, (int)persist_ngram4_toks.size());
-            } else {
-                ngram4_pos.clear();
-                ngram4_pos.reserve(std::min<size_t>((size_t)target_idx_len + 4096, 262144));
+            auto& sam = persist_sam;
+            const bool prefix_ok = !persist_sam_toks.empty()
+                && persist_sam_toks.size() <= hist.size()
+                && std::memcmp(persist_sam_toks.data(), hist.data(),
+                               persist_sam_toks.size() * sizeof(int64_t)) == 0;
+            if (!prefix_ok) {
+                sam.clear();
+                persist_sam_toks.clear();
+                persist_sam_toks.reserve(hist.size() + 4096);
             }
-            for (int i = idx_start; i < target_idx_len; ++i) insert4(i);
-            persist_ngram4_toks.assign(hist.begin(), hist.begin() + target_idx_len);
+            for (size_t i = persist_sam_toks.size(); i < hist.size(); ++i) {
+                sam.extend(hist[i]);
+                persist_sam_toks.push_back(hist[i]);
+            }
         }
+        uint64_t fuzzy_state = (uint64_t)sample_cfg.seed * 0x9E3779B97F4A7C15ULL + 0xD1B54A32D192ED03ULL;
+        auto fuzzy_rng01 = [&]() -> float {
+            fuzzy_state ^= fuzzy_state >> 12;
+            fuzzy_state ^= fuzzy_state << 25;
+            fuzzy_state ^= fuzzy_state >> 27;
+            uint64_t r = fuzzy_state * 0x2545F4914F6CDD1DULL;
+            return (float)((r >> 40) & 0xFFFFFFu) * (1.0f / 16777216.0f);
+        };
 
         double td0 = now_sec();
         PoolGuard _pg(cpu_pool, hybrid_offload);
@@ -3625,36 +3634,23 @@ struct Qwen4IQEngine {
             SuffixHintIQ suf_hint{};
             suf_hint.match_len = 0;
             if (use_prompt_lookup && hist.size() >= 4) {
-                size_t hs = hist.size();
-                int mpos = -1, best_ctx = -1, best_avail = 0;
-                auto it4 = ngram4_pos.find(hash4(hist[hs-4], hist[hs-3], hist[hs-2], hist[hs-1]));
-                if (it4 != ngram4_pos.end()) {
-                    const auto& ring = it4->second;
-                    int cnt = std::min(4, ring.n);
-                    for (int r = 0; r < cnt; ++r) {
-                        int cand = ring.p[(ring.n - 1 - r) & 3]; // most recent first
-                        if (cand < 3 || cand >= (int)hs - 1) continue;
-                        if (hist[cand-3] != hist[hs-4] || hist[cand-2] != hist[hs-3] ||
-                            hist[cand-1] != hist[hs-2] || hist[cand]   != hist[hs-1]) continue;
-                        int avail = (int)hs - 1 - cand;
-                        if (avail < 4) continue;
-                        int ctx = 4;
-                        while (ctx < 16 && cand - ctx >= 0 && (int)hs - 1 - ctx >= 0 &&
-                               hist[cand - ctx] == hist[hs - 1 - ctx]) ctx++;
-                        if (ctx > best_ctx || (ctx == best_ctx && avail > best_avail && best_avail < pl_win)) {
-                            best_ctx = ctx; best_avail = avail; mpos = cand;
-                        }
-                    }
-                }
-                int avail = (mpos >= 0) ? ((int)hs - 1 - mpos) : 0;
-                if (avail >= 4) {
+                uint32_t match_len = 0;
+                uint32_t ep = persist_sam.find(hist, &match_len);
+                int best_ctx = (ep != q4iq::SamLookup::NONE) ? (int)match_len : -1;
+                int avail = (ep != q4iq::SamLookup::NONE) ? ((int)hist.size() - (int)ep) : 0;
+                if (ep != q4iq::SamLookup::NONE && avail >= 4 &&
+                    (best_ctx >= 4 || (best_ctx >= 3 && avail >= 8))) {
                     bool do_linear_bypass = !tree_active
                                          || (suffix_ngram >= 4 && best_ctx >= suffix_ngram)
                                          || (pl_win >= 16 && best_ctx >= 6);
                     if (do_linear_bypass) {
                         int rem_new = max_new - (int)out.size();
                         // High-confidence verbatim block match (>=8 consecutive tokens matching source file) -> fast ramp!
-                        if (best_ctx >= 8 && avail >= 32) pl_win = std::max(pl_win, std::min(32, max_verify_T));
+                        // Long verbatim matches (>= pl_boost_ctx) with a long remaining copied span
+                        // (>= pl_boost_avail) earn an early 64/128-token window; weaker 8+ matches keep 32.
+                        if (best_ctx >= pl_boost_ctx && avail >= pl_boost_avail) pl_win = std::max(pl_win, std::min(128, max_verify_T));
+                        else if (best_ctx >= pl_boost_ctx && avail >= pl_boost_avail / 2) pl_win = std::max(pl_win, std::min(64, max_verify_T));
+                        else if (best_ctx >= 8 && avail >= 32) pl_win = std::max(pl_win, std::min(32, max_verify_T));
                         int cap_win = std::min(pl_win, max_verify_T);
                         if      (cap_win >= 128 && avail >= 64 && rem_new >= 64 && cur_pos + 128 < max_seq) T = 128;
                         else if (cap_win >= 64  && avail >= 32 && rem_new >= 32 && cur_pos + 64  < max_seq) T = 64;
@@ -3663,14 +3659,14 @@ struct Qwen4IQEngine {
                         else T = 8;
                         draft_blk[0] = anchor;
                         for (int k = 1; k < T; ++k) {
-                            draft_blk[k] = (k <= avail) ? hist[mpos + k] : hist[mpos + avail];
+                            draft_blk[k] = (k <= avail) ? hist[ep + k - 1] : hist[ep + avail - 1];
                         }
                         got_lookup = true;
                     } else if (best_ctx >= 6) {
-                        // Wave 24D: Graft 6..11-gram suffix match directly into Lattice-DDTree (cures 2K window blindness!)
+                        // Wave 24D: Graft 6..64-token suffix match directly into Lattice-DDTree (cures 2K window blindness!)
                         suf_hint.match_len = best_ctx;
                         for (int k = 0; k < 7; ++k) {
-                            suf_hint.tok[k] = (k + 1 <= avail) ? hist[mpos + 1 + k] : hist[mpos + avail];
+                            suf_hint.tok[k] = (k + 1 <= avail) ? hist[ep + k] : hist[ep + avail - 1];
                         }
                     }
                 }
@@ -3819,7 +3815,6 @@ struct Qwen4IQEngine {
                     } else {
                         pred = verify_ids[cur];
                     }
-                    emitted[n_acc++] = pred;
                     int next_c = -1;
                     for (int c = cur + 1; c < T; ++c) {
                         if ((int)h_tree_pin->parent[c] == cur && draft_blk[c] == pred) {
@@ -3827,6 +3822,20 @@ struct Qwen4IQEngine {
                             break;
                         }
                     }
+                    if (next_c < 0 && fuzzy_accept > 0.0f && !use_sampling && n_acc < T) {
+                        // Pareto dial: relaxed acceptance of one mismatching draft child.
+                        int any_c = -1;
+                        for (int c = cur + 1; c < T; ++c) {
+                            if ((int)h_tree_pin->parent[c] == cur) { any_c = c; break; }
+                        }
+                        if (any_c >= 0 && fuzzy_rng01() < fuzzy_accept) {
+                            h_cpath[n_acc] = (int8_t)any_c;
+                            emitted[n_acc++] = draft_blk[any_c];
+                            cur = any_c;
+                            continue;
+                        }
+                    }
+                    emitted[n_acc++] = pred;
                     if (next_c < 0) break;
                     cur = next_c;
                 }
@@ -3848,10 +3857,19 @@ struct Qwen4IQEngine {
                         else break;
                     }
                 } else {
-                    for (int k = 0; k < T; ++k) {
-                        emitted[k] = verify_ids[k];
-                        if (k + 1 < T && verify_ids[k] == draft_blk[k + 1]) n_acc++;
-                        else break;
+                    n_acc = 1;
+                    emitted[0] = verify_ids[0];
+                    for (int k = 0; k < T - 1; ++k) {
+                        const bool match = (verify_ids[k] == draft_blk[k + 1]);
+                        if (!match && fuzzy_accept > 0.0f && fuzzy_rng01() < fuzzy_accept) {
+                            // Pareto dial: commit the draft token despite argmax disagreement.
+                            emitted[n_acc] = draft_blk[k + 1];
+                            n_acc++;
+                            continue;
+                        }
+                        if (!match) break;
+                        emitted[n_acc] = verify_ids[k + 1];
+                        n_acc++;
                     }
                 }
             }
@@ -3864,7 +3882,7 @@ struct Qwen4IQEngine {
             if (is_tree_step) {
                 CUDA_CHECK(cudaMemcpyAsync(d_commit_path, h_cpath, 8 * sizeof(int8_t), cudaMemcpyHostToDevice, stream));
                 CUDA_CHECK(cudaGraphLaunch(graph_commit_tree[n_acc - 1], stream));
-            } else if (n_acc <= 8) {
+            } else if (graph_commit[n_acc - 1] != nullptr) {
                 CUDA_CHECK(cudaGraphLaunch(graph_commit[n_acc - 1], stream));
             } else {
                 commit_verify_state_body(n_acc, d_pos, 0, false);
@@ -3896,11 +3914,9 @@ struct Qwen4IQEngine {
                 out.push_back(tok);
                 hist.push_back(tok);
                 if (use_prompt_lookup) {
-                    const int new_idx = (int)hist.size() - 2;
-                    if (new_idx >= 3) insert4(new_idx);
-                    if (persist_ngram4_toks.size() == (size_t)new_idx) {
-                        persist_ngram4_toks.push_back(hist[new_idx]);
-                    }
+                    // Keep the Suffix Automaton in sync with hist (hist already has tok at back()).
+                    persist_sam.extend(tok);
+                    persist_sam_toks.push_back(tok);
                 }
                 if (is_stop(tok)) { stopped = true; break; }
             }
@@ -4102,7 +4118,8 @@ int main(int argc, char** argv) {
     float cvec_scale = 1.0f, df_conf = -1.0f;
     bool use_tree = true;
     float tree_temp = 1.25f, tree_temp_sample = 1.60f, tree_decay = 0.95f, tree_stop_p = -1.0f;
-    int tree_max_width = 4, suffix_ngram = 12;
+    int tree_max_width = 4, suffix_ngram = 12, pl_boost_ctx = 17, pl_boost_avail = 256;
+    float fuzzy_accept = 0.0f;
     bool profile_step = false;
     bool no_wy = false;
     bool embed_uva = false;
@@ -4147,6 +4164,9 @@ int main(int argc, char** argv) {
         else if (a == "--tree-max-width")  tree_max_width = std::stoi(next());
         else if (a == "--tree-stop-p")     tree_stop_p  = std::stof(next());
         else if (a == "--suffix-n")        suffix_ngram = std::stoi(next());
+        else if (a == "--fuzzy-accept")    fuzzy_accept = std::stof(next());
+        else if (a == "--pl-boost-ctx")    pl_boost_ctx = std::stoi(next());
+        else if (a == "--pl-boost-avail")  pl_boost_avail = std::stoi(next());
         else if (a == "--cvec")            cvec_path    = next();
         else if (a == "--cvec-scale")      cvec_scale   = std::stof(next());
         else if (a == "--expert-profile")  exp_prof     = next();
@@ -4223,6 +4243,9 @@ int main(int argc, char** argv) {
     eng.tree_max_width = tree_max_width;
     eng.tree_stop_p = tree_stop_p;
     eng.suffix_ngram = suffix_ngram;
+    eng.pl_boost_ctx = pl_boost_ctx;
+    eng.pl_boost_avail = pl_boost_avail;
+    eng.fuzzy_accept = fuzzy_accept;
     eng.df_conf_thresh = (df_conf >= 0.0f) ? df_conf : (eng.use_tree ? 0.0f : 0.35f);
     if (eng.df_conf_thresh > 0.0f) eng.use_tree = false;
     eng.disable_wy = no_wy;
