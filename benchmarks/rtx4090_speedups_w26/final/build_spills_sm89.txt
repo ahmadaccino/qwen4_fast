@@ -1,0 +1,5 @@
+source: final/build_v9_ptxas.log
+ptxas -v, sm_89 only, nvcc 12.6.3
+kernel entries: 687
+zero-spill kernels: 687
+nonzero-spill kernels: 0

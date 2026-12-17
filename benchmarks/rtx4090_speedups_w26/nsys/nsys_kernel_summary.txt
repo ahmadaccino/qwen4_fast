@@ -1,0 +1,36 @@
+nsys profile: qwen4_fast_iq_v2 (baseline-equivalent), --mode nospec, max-new 120, IQ3_XXS, KV int8, 65536 ctx
+trace: --cuda-graph-trace=node (kernels inside captured CUDA graphs included)
+Total GPU kernel time in profile: 690.2 ms (includes ~1s startup; decode is 120 T=1 steps)
+
+Top kernels by total time:
+  total_ms  instances   avg_us  kernel
+     64.25        121     531.0  void q4iq::k_lmhead_packed_argmax<(int)14, (int)1>(const unsigned char *, const q4iq::block_q8_1 *, float *, i
+     45.97       3993      11.5  void q4iq::k_bf16_tc_16r_sk4<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, void *, int, int, int)
+     45.82       2040      22.5  void q4iq::k_s8tc_packed_16r_sk4<(int)13, (int)1, (bool)0>(const unsigned char *, const q4iq::block_q8_1 *, vo
+     44.87       9600       4.7  void q4iq::k_s8tc_packed_16r_sk8x4_part<(int)8, (int)1>(const unsigned char *, const q4iq::block_q8_1 *, float
+     42.49       9600       4.4  void q4iq::k_hc_up_mix_q8_fused<(int)8, (int)1>(const unsigned char *, const q4iq::block_q8_1 *, const __nv_bf
+     42.20       2178      19.4  void q4iq::k_moe_gu_silu_s8tc_stile<(int)21>(const unsigned char *const *, const int *, const int *, const int
+     40.19       3630      11.1  void q4iq::k_moe_down_s8tc_stile<(int)21>(const unsigned char *const *, const int *, const int *, const int *,
+     37.27       4800       7.8  void q4iq::k_s8tc_packed_dual_16r_sk4<(int)8, (int)1>(const unsigned char *, const unsigned char *, const q4iq
+     33.90       1920      17.7  void q4iq::k_s8tc_packed_16r_sk4<(int)23, (int)1, (bool)0>(const unsigned char *, const q4iq::block_q8_1 *, vo
+     22.44       4800       4.7  void q4iq::k_s8tc_packed_16r_sk4<(int)8, (int)1, (bool)0>(const unsigned char *, const q4iq::block_q8_1 *, voi
+     22.37       2400       9.3  void q4iq::k_s8tc_packed_16r_sk2x4_part<(int)13, (int)1>(const unsigned char *, const q4iq::block_q8_1 *, floa
+     21.27       1089      19.5  void q4iq::k_moe_gu_silu_s8tc_stile<(int)22>(const unsigned char *const *, const int *, const int *, const int
+     19.28       4800       4.0  q4iq::k_router_topk8_group_b8_iq(const float *, int, float *, int *, int *, int *, int *, int *)
+     19.25       3630       5.3  void q4iq::k_gdn_recurrence_iq<(bool)0>(const __nv_bfloat16 *, const float *, const float *, const float *, co
+     18.47       4840       3.8  void q4iq::k_f32_mmv_1row_128_exact<(bool)1>(const float *, const __nv_bfloat16 *, void *, int, int, int)
+     16.88       9680       1.7  q4iq::k_hc_combine_cvec_norm_q8(__nv_bfloat16 *, const __nv_bfloat16 *, const float *, const __nv_bfloat16 *, 
+     16.00        840      19.0  void q4iq::k_s8tc_packed_16r_sk4<(int)12, (int)1, (bool)0>(const unsigned char *, const q4iq::block_q8_1 *, vo
+     13.49       1080      12.5  void q4iq::k_s8tc_packed_16r_sk2x4_part<(int)14, (int)1>(const unsigned char *, const q4iq::block_q8_1 *, floa
+     11.45       9680       1.2  q4iq::k_hc_down_silu_q8_inj_sk8(const float *, __nv_bfloat16 *, q4iq::block_q8_1 *, float *, int)
+      9.42       4840       1.9  q4iq::k_swiglu_512_to_q8(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, q4iq::block_q8_1 *)
+      9.20        605      15.2  void q4iq::k_moe_gu_silu_s8tc_stile<(int)16>(const unsigned char *const *, const int *, const int *, const int
+      8.21        484      17.0  void q4iq::k_moe_gu_silu_s8tc_stile<(int)17>(const unsigned char *const *, const int *, const int *, const int
+      7.52        484      15.5  void q4iq::k_moe_down_s8tc_stile<(int)22>(const unsigned char *const *, const int *, const int *, const int *,
+      6.32       4840       1.3  q4iq::k_sh_gate_dot_f32(const float *, const __nv_bfloat16 *, float *)
+      6.09       4840       1.3  q4iq::k_moe_reduce8_shared_iq(const float *, const __nv_bfloat16 *, const float *, __nv_bfloat16 *)
+      6.09        840       7.2  void q4iq::k_s8tc_packed_16r_sk2x4_part<(int)12, (int)1>(const unsigned char *, const q4iq::block_q8_1 *, floa
+      5.73       3600       1.6  void q4iq::k_bf16_mmv_1row_256<(int)1, (bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, void *, int, int
+      5.73        363      15.8  void q4iq::k_moe_gu_silu_s8tc_stile<(int)18>(const unsigned char *const *, const int *, const int *, const int
+      5.50       3630       1.5  q4iq::k_gdn_conv1d_silu_fast_iq(__nv_bfloat16 *, const float *, float *, float *, int, int, const q4iq::TreeSp
+      5.07        484      10.5  void q4iq::k_moe_down_s8tc_stile<(int)18>(const unsigned char *const *, const int *, const int *, const int *,
